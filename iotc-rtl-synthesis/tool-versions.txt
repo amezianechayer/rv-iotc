@@ -1,0 +1,10 @@
+python3 --version Python 3.12.14
+c++ --version c++ (Debian 14.2.0-19) 14.2.0
+java -version openjdk version "21.0.13" 2026-10-20
+/tmp/rd-tlaps/bin/tlapm --version 1.5.0
+/tmp/rd-sta/usr/bin/sta -version 2.0.17
+pdflatex --version pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)
+ebb7a3f271bdb564f74cb0a2767ef7b9ff7045621a9be7c50d363a03c2e6f08a rd-tlaps-inst.bin
+936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88 tla2tools-riscv.jar
+070f1da9b307cc9273453ea50e7dffbadf1b95ee8712f2430f518bc7008e4e10 rd-opensta.deb
+8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1 rd-Nangate.lib

@@ -1,0 +1,13 @@
+variant,property,result,distinct_states
+v02,ResourceSafety,OK,152
+v02,BoundsPreserved,OK,152
+v02,NoReleaseInFlight,OK,152
+v02,ReleaseEnds,OK,152
+v01_count,ResourceSafety,VIOLATED,45
+v01_count,BoundsPreserved,VIOLATED,23
+v01_count,NoReleaseInFlight,OK,497
+v01_count,ReleaseEnds,OK,497
+v01_preserve,ResourceSafety,OK,296
+v01_preserve,BoundsPreserved,VIOLATED,11
+v01_preserve,NoReleaseInFlight,OK,296
+v01_preserve,ReleaseEnds,OK,296

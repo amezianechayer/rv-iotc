@@ -1,0 +1,3 @@
+cross-check: 3000 vectors, 0 mismatches
+PASS: 492 checks, 0 errors
+- tb_iotc.sv:296: Verilog $finish

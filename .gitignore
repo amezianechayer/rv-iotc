@@ -1,0 +1,7 @@
+# Generated log files
+*.log
+# Python generated files
+__pycache__/
+*.py[cod]
+# Generated execution outputs
+*.out

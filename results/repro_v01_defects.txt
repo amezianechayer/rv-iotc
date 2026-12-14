@@ -1,0 +1,13 @@
+=== v0.1 models ===
+[A] A admitted: True (''); B admitted: True ('')
+[A]  SD1 granted {'admission_wait': 4} observed admission_wait 0 state ACTIVE
+[A]  SD2 granted {'admission_wait': 4} observed admission_wait 0 state ACTIVE
+[A]  replay with age monitor: SD1 served 0 times, oldest waiting request 3999 cycles (granted 4)
+[A]  replay with age monitor: SD2 served 4000 times, oldest waiting request 0 cycles (granted 4)
+[B] c1 state: VIOLATED
+[B] second contract accepted without RELEASE: True ('')
+=== v0.2 models ===
+[A] A admitted: True (''); B admitted: False ('PRESERVE:0:admission_wait')
+[A]  SD1 granted {'admission_wait': 4} observed admission_wait 0 state ACTIVE
+[B] c1 state: VIOLATED
+[B] second contract accepted without RELEASE: False ('NO_CLASS')

@@ -1,0 +1,14 @@
+Sat Dec 12 22:07:41 UTC 2026
+Python 3.12.14
+Z3 5.5.0 pypdf 6.21.4
+ rev vUNKNOWN-built20260516-4e853d8
+Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+2.0.17
+1.5.0
+openjdk version "21.0.13" 2026-10-20
+OpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, sharing)
+pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)
+8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1  /tmp/rd-Nangate.lib
+936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88  /tmp/tla2tools-riscv.jar
+52bec9c35e3ed922459e336aa0e3f9a9e90c1caff6a6d9fff1743902e00e5dce  logs/map/fakeram45_512x64.lib

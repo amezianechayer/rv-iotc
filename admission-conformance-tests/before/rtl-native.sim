@@ -1,0 +1,6 @@
+cross-check: 3000 vectors, 0 mismatches
+PASS: 516 checks, 0 errors
+- tb_iotc.sv:296: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.49
+- Verilator: $finish at 900us; walltime 0.173 s; speed 12.302 ms/s
+- Verilator: cpu 0.073 s on 1 threads; allocated 7 MB

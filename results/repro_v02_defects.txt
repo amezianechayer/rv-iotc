@@ -1,0 +1,9 @@
+=== v0.2 models ===
+[C] A admitted: True (''); B admitted: True ('')
+[C]  SD1 granted (3, 4) observed (3, 4) state ACTIVE 
+[C]  SD2 granted (3, 4) observed (1, 4) state VIOLATED 
+[D] request ''; clock_change(100) -> None; activate -> ''; state ACTIVE
+=== v0.3 models ===
+[C] A admitted: True (''); B admitted: False ('CAPACITY')
+[C]  SD1 granted (3, 4) observed (3, 4) state ACTIVE 
+[D] request ''; clock_change(100) -> []; activate -> 'CLOCK'; state RESERVED

@@ -1,0 +1,31 @@
+PASS C1A A-credit-pipeline: discovery: known kinds, conditions per kind, reference clock
+PASS C2A A-credit-pipeline: a bound below the capability is refused with its reason  (BOUND_TOO_LOW:verdict_latency)
+PASS C2A A-credit-pipeline: one contract more than the classes: refused  (NO_CLASS)
+PASS C1B B-locked-cache: discovery: known kinds, conditions per kind, reference clock
+PASS C2B B-locked-cache: a bound below the capability is refused with its reason  (BOUND_TOO_LOW:verdict_latency)
+PASS C2B B-locked-cache: one contract more than the classes: refused  (NO_CLASS)
+PASS C12 defect A: contract without declared rate gets no fixed-priority admission bound  (NEEDS_RATE:admission_wait)
+PASS C12 defect A: a higher-priority contract whose rate would break A's bound is refused (PRESERVE)  (A '', B rate 4/8: 'PRESERVE:0:admission_wait')
+PASS C12 defect A: with rate 1/8, B leaves A within its bound and is admitted
+PASS C12 defect A scenario, continuous traffic: no admitted bound broken  (SD1 wait 1/4, SD2 wait 0/4)
+PASS C17 monitor: the age of a starved request is measured (v0.1 policy, no policing)  (SD1 waits 2999)
+PASS C13 defect B: the faulty contract is VIOLATED
+PASS C13 defect B: a new contract is refused while the violated one holds the class  (NO_CLASS)
+PASS C13 defect B: still refused while the released contract drains (RELEASING)  (RELEASING NO_CLASS)
+PASS C13 defect B: accepted once the drain is over
+PASS C14 model A: the eight guarantees, observed within the declared bounds (5 seeds)  (verdict_latency max 8; admission_wait max 18; transmission max 6; availability max 41; min_throughput min (2, 22); sync_bound max 41; revoke_commit max 1; revoke_drain max 5)
+PASS C8 bus availability broken: VIOLATED with cause CONDITION:BUS_GLOBAL  ([('VIOLATED', 'admission_wait', 2996, 1000, 'CONDITION:BUS_GLOBAL')])
+PASS C8 table memory blocked: sync bound VIOLATED with cause CONDITION:MEM_READ_BOUNDED  ([('VIOLATED', 'sync_bound', 541, 56, 'CONDITION:MEM_READ_BOUNDED')])
+PASS C8 injected latency fault: VIOLATED with cause BOUND  ([('VIOLATED', 'verdict_latency', 11, 8, 'BOUND')])
+PASS C15 a contract over its rate is policed: the lower-priority contract keeps its bound  (low wait 1/10, high state ACTIVE)
+PASS C16 preservation: after every admission, every held contract still meets its granted bounds (300 random sequences)  (1800 requests, 0 broken)
+PASS C18 a frequency change outside the declared range suspends the contracts (cause CLOCK)
+FAIL C18 a suspended contract keeps its class  (CLOCK)
+PASS C10 release, then a second release is refused
+PASS C11 fence plan {'kind': 'mpt', 'sdids': {1}}  ({'fence': 'local', 'sdids': {1}, 'extra': []})
+PASS C11 fence plan {'kind': 'sdcl_move', 'old': {1}, 'new': {2}}  ({'fence': 'local', 'sdids': {1}, 'extra': []})
+PASS C11 fence plan {'kind': 'page_shared', 'sdids': {1, 2}}  ({'fence': 'local', 'sdids': {1, 2}, 'extra': []})
+PASS C11 fence plan {'kind': 'mode'}  ({'fence': 'global', 'sdids': None, 'extra': []})
+PASS C11 fence plan {'kind': 'root_ppn', 'sdids': {1}}  ({'fence': 'global', 'sdids': None, 'extra': []})
+PASS C11 fence plan {'kind': 'sdcl_move', 'old': None, 'new': {2}}  ({'fence': 'global', 'sdids': None, 'extra': []})
+29/30 conformance checks passed

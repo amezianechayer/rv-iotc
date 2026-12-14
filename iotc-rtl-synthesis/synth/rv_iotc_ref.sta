@@ -1,0 +1,83 @@
+OpenSTA 2.0.17 GITDIR-NOT Copyright (c) 2019, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Startpoint: rst_n (input port clocked by core)
+Endpoint: _23012_ (recovery check against rising-edge clock core)
+Path Group: **async_default**
+Path Type: max
+
+     Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------
+            0.000    0.000    0.000   clock core (rise edge)
+                     0.000    0.000   clock network delay (ideal)
+                     2.000    2.000 ^ input external delay
+2044.537    0.100    0.000    2.000 ^ rst_n (in)
+            0.100    0.000    2.000 ^ _23012_/RN (DFFR_X1)
+                              2.000   data arrival time
+
+            0.000   10.000   10.000   clock core (rise edge)
+                     0.000   10.000   clock network delay (ideal)
+                    -0.250    9.750   clock uncertainty
+                     0.000    9.750   clock reconvergence pessimism
+                              9.750 ^ _23012_/CK (DFFR_X1)
+                     0.037    9.787   library recovery time
+                              9.787   data required time
+---------------------------------------------------------------------------
+                              9.787   data required time
+                             -2.000   data arrival time
+---------------------------------------------------------------------------
+                              7.787   slack (MET)
+
+
+Startpoint: done[1] (input port clocked by core)
+Endpoint: req_accept[2] (output port clocked by core)
+Path Group: core
+Path Type: max
+
+     Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------
+            0.000    0.000    0.000   clock core (rise edge)
+                     0.000    0.000   clock network delay (ideal)
+                     2.000    2.000 v input external delay
+   5.057    0.100    0.000    2.000 v done[1] (in)
+   1.800    0.018    0.135    2.135 v _17343_/ZN (OR4_X1)
+   1.936    0.045    0.080    2.215 ^ _17399_/ZN (NOR4_X1)
+   1.797    0.015    0.020    2.235 v _17454_/ZN (AOI21_X1)
+   7.451    0.042    0.041    2.275 ^ _17465_/ZN (NAND4_X1)
+  17.814    0.034    0.044    2.319 v _17476_/ZN (NOR2_X1)
+   2.010    0.012    0.061    2.381 ^ _17498_/Z (MUX2_X1)
+   3.721    0.007    0.012    2.392 v _17510_/ZN (INV_X1)
+   1.930    0.039    0.064    2.456 ^ _17521_/ZN (AOI211_X1)
+   1.720    0.022    0.045    2.502 v _17598_/ZN (OAI222_X1)
+   1.930    0.023    0.038    2.539 ^ _17676_/ZN (AOI21_X1)
+   1.205    0.017    0.017    2.556 v _17698_/ZN (AOI211_X1)
+  23.939    0.031    0.089    2.645 v _17709_/ZN (OR2_X1)
+   3.796    0.012    0.062    2.708 v _17754_/Z (MUX2_X1)
+   1.980    0.012    0.019    2.727 ^ _17765_/ZN (NAND2_X1)
+   1.733    0.015    0.019    2.746 v _17776_/ZN (OAI21_X1)
+   1.987    0.047    0.046    2.791 ^ _17798_/ZN (OAI222_X1)
+   1.770    0.012    0.021    2.812 v _17854_/ZN (AOI21_X1)
+  18.774    0.097    0.115    2.927 ^ _17898_/ZN (OAI21_X1)
+  10.471    0.033    0.041    2.969 v _17909_/ZN (INV_X1)
+  17.182    0.103    0.133    3.102 ^ _19010_/ZN (NOR2_X1)
+            0.103    0.000    3.102 ^ req_accept[2] (out)
+                              3.102   data arrival time
+
+            0.000   10.000   10.000   clock core (rise edge)
+                     0.000   10.000   clock network delay (ideal)
+                    -0.250    9.750   clock uncertainty
+                     0.000    9.750   clock reconvergence pessimism
+                    -2.000    7.750   output external delay
+                              7.750   data required time
+---------------------------------------------------------------------------
+                              7.750   data required time
+                             -3.102   data arrival time
+---------------------------------------------------------------------------
+                              4.648   slack (MET)
+
+
+worst slack 4.65
+tns 0.00

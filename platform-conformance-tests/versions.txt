@@ -1,0 +1,19 @@
+Sat Dec 12 17:16:24 UTC 2026
+Python 3.12.14
+go version go1.24.7 linux/amd64
+ rev vUNKNOWN-built20260516-4e853d8
+openjdk version "21.0.13" 2026-10-20
+OpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, sharing)
+1.5.0
+Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+2.0.17
+pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)
+8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1  /tmp/rd-Nangate.lib
+936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88  /tmp/tla2tools-riscv.jar
+713385b60a8e3b0268525b6f5b8ebfcf546f7ff4da2270c13c8b26feb9eb3418  logs/public/fakeram45_1024x32.lib
+82ea5c0c24309cb9b175185fbe335f4622060d41937b4055a8cfc0887e51654d  logs/public/fakeram45_128x64.lib
+69f18164c84e37486480eaff0461538bd0e32eb7da31588ac5de8fcee516f0ef  logs/public/fakeram45_256x32.lib
+52bec9c35e3ed922459e336aa0e3f9a9e90c1caff6a6d9fff1743902e00e5dce  logs/public/fakeram45_512x64.lib
+a2046a108573b0b707c98bc64e3de45a954ca86c8d144e5aba7a660ad0154562  logs/public/io-mpt.adoc
+d7f1e6028a884f66ef00548f23bda8887597b20e16a5d80a1ccadb4669a11607  logs/public/smmpt.adoc

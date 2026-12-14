@@ -1,0 +1,53 @@
+PASS C1A A-credit-pipeline: discovery: known kinds, conditions per kind, reference clock
+PASS C2A A-credit-pipeline: a bound below the capability is refused with its reason  (BOUND_TOO_LOW:verdict_latency)
+PASS C2A A-credit-pipeline: one contract more than the classes: refused  (NO_CLASS)
+PASS C1B B-locked-cache: discovery: known kinds, conditions per kind, reference clock
+PASS C2B B-locked-cache: a bound below the capability is refused with its reason  (BOUND_TOO_LOW:verdict_latency)
+PASS C2B B-locked-cache: one contract more than the classes: refused  (NO_CLASS)
+PASS C12 defect A: contract without declared rate gets no fixed-priority admission bound  (NEEDS_RATE:admission_wait)
+PASS C12 defect A: a higher-priority contract whose rate would break A's bound is refused (PRESERVE)  (A '', B rate 4/8: 'PRESERVE:0:admission_wait')
+PASS C12 defect A: with rate 1/8, B leaves A within its bound and is admitted
+PASS C12 defect A scenario, continuous traffic: no admitted bound broken  (SD1 wait 1/4, SD2 wait 0/4)
+PASS C17 monitor: the age of a starved request is measured (v0.1 policy, no policing)  (SD1 waits 2999)
+PASS C13 defect B: the faulty contract is VIOLATED
+PASS C13 defect B: a new contract is refused while the violated one holds the class  (NO_CLASS)
+PASS C13 defect B: still refused while the released contract drains (RELEASING)  (RELEASING NO_CLASS)
+PASS C13 defect B: accepted once the drain is over
+PASS C14 model A: the eight guarantees, observed within the declared bounds (5 seeds)  (verdict_latency max 8; admission_wait max 18; transmission max 6; availability max 41; min_throughput min (2, 22); sync_bound max 41; revoke_commit max 1; revoke_drain max 5)
+PASS C8 bus availability broken: VIOLATED with cause CONDITION:BUS_GLOBAL  ([('VIOLATED', 'admission_wait', 2996, 1000, 'CONDITION:BUS_GLOBAL')])
+PASS C8 table memory blocked: sync bound VIOLATED with cause CONDITION:MEM_READ_BOUNDED  ([('VIOLATED', 'sync_bound', 541, 56, 'CONDITION:MEM_READ_BOUNDED')])
+PASS C8 injected latency fault: VIOLATED with cause BOUND  ([('VIOLATED', 'verdict_latency', 11, 8, 'BOUND')])
+PASS C15 a contract over its rate is policed: the lower-priority contract keeps its bound  (low wait 1/10, high state ACTIVE)
+PASS C16 preservation: after every admission, every held contract still meets its granted bounds (300 random sequences)  (1800 requests, 0 broken)
+PASS C18 a frequency change outside the declared range suspends the contracts (cause CLOCK)
+PASS C18 v0.3: no reservation while the clock is out of range  (CLOCK)
+PASS C18 a suspended contract keeps its class (K=2: the second contract fits, a third does not)
+PASS C10 release, then a second release is refused
+PASS C19 defect C: second (3,4) contract refused on a one-request-per-cycle component  (A '', B 'CAPACITY')
+PASS C19 defect C: the admitted contract keeps (3,4) under saturated traffic  ((3, 4))
+PASS C20 rates summing to the capacity (3/6 + 2/4) but infeasible per window: refused (THROUGHPUT)  (THROUGHPUT)
+PASS C20 the same pair admitted by force: B observed below (2,4), so the refusal is necessary  ((1, 4))
+PASS C21 burst: (4,8) above (2,4) leaves no cycle in the first half-window: refused  (THROUGHPUT)
+PASS C21 burst: (4,8) below (4,8), same window: admitted
+PASS C22 impossible rate, bad operands, window mismatch, negative bound, unknown kind: refused with their reasons  (['IMPOSSIBLE_RATE', 'BAD_OPERAND:min_throughput', 'BAD_OPERAND:rate', 'THROUGHPUT_WINDOW', 'BAD_OPERAND:verdict_latency', 'KIND_NOT_SUPPORTED:bogus'])
+PASS C23 soundness: 250 random sets, saturated traffic: no admitted throughput contract violated  (345 admitted, 0 violated, 394 refused)
+PASS C24 defect D: activation refused while the clock is out of range, contract stays RESERVED  (activate 'CLOCK', RESERVED)
+PASS C24 defect D: activation accepted once the clock is back in range
+PASS C25 clock out of range: ACTIVE suspended, RESUME refused while out of range
+PASS C25 clock back in range: RESUME re-checks the bounds and reactivates
+PASS C25 a violation while the clock is out of range is attributed to CLOCK_STABLE  ([('VIOLATED', 'verdict_latency', 11, 8, 'CONDITION:CLOCK_STABLE')])
+PASS C26 model B: sync_bound and revoke_commit measured and within their bounds  (A 320/40, B 160/40)
+PASS C26 model B: memory blocked during a sync: VIOLATED, cause CONDITION:MEM_READ_BOUNDED  ([('VIOLATED', 'sync_bound', 1070, 320, 'CONDITION:MEM_READ_BOUNDED')])
+PASS C26 model B: slower walk without broken condition: revoke_commit VIOLATED, cause BOUND  ([('VIOLATED', 'revoke_commit', 45, 40, 'BOUND')])
+PASS C26 model B: revocation issued during another contract's sync: cause CONDITION:ONE_SYNC_AT_A_TIME  ([('VIOLATED', 'revoke_commit', 350, 40, 'CONDITION:ONE_SYNC_AT_A_TIME')])
+PASS C26 model B: a sync still blocked at the end of the run is measured by its age  (900)
+PASS C27 a RELEASING contract still counts in the capacity; its rate is free once drained  (while releasing 'CAPACITY', after '')
+PASS C28 utilization 2/3 + 1/4 < 1, yet (1,4) after two (1,3) of equal priority is refused (THROUGHPUT)  (THROUGHPUT)
+PASS C28 forced in, the window [4, 8) of the (1,4) contract is fully taken by the two (1,3) contracts (offsets 1,0 and 2,1)  ((0, 4))
+PASS C11 fence plan {'kind': 'mpt', 'sdids': {1}}  ({'fence': 'local', 'sdids': {1}, 'extra': []})
+PASS C11 fence plan {'kind': 'sdcl_move', 'old': {1}, 'new': {2}}  ({'fence': 'local', 'sdids': {1}, 'extra': []})
+PASS C11 fence plan {'kind': 'page_shared', 'sdids': {1, 2}}  ({'fence': 'local', 'sdids': {1, 2}, 'extra': []})
+PASS C11 fence plan {'kind': 'mode'}  ({'fence': 'global', 'sdids': None, 'extra': []})
+PASS C11 fence plan {'kind': 'root_ppn', 'sdids': {1}}  ({'fence': 'global', 'sdids': None, 'extra': []})
+PASS C11 fence plan {'kind': 'sdcl_move', 'old': None, 'new': {2}}  ({'fence': 'global', 'sdids': None, 'extra': []})
+52/52 conformance checks passed

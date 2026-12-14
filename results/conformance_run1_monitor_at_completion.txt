@@ -1,0 +1,29 @@
+PASS C1A A-credit-pipeline: discovery lists known kinds, each with its validity conditions
+PASS C2A A-credit-pipeline: a bound below the capability is rejected with a reason  (BOUND_TOO_LOW:verdict_latency)
+PASS C2A A-credit-pipeline: more contracts than classes: the extra one is rejected  (NO_CLASS)
+PASS C3A A-credit-pipeline: requests reserved before activation  (['RESERVED', 'RESERVED'])
+PASS C3A A-credit-pipeline: activation of a reserved contract
+PASS C3A A-credit-pipeline: every granted bound carries its validity conditions
+PASS C4A A-credit-pipeline: observed <= declared for every granted bound, conditions respected  (SD1 verdict_latency=8/8, SD1 admission_wait=15/46, SD1 transmission=3/10, SD2 verdict_latency=8/8, SD2 admission_wait=16/90, SD2 transmission=5/10)
+FAIL C8A A-credit-pipeline: bus availability broken: violation reported with cause CONDITION  ([])
+PASS C8A A-credit-pipeline: injected latency fault: violation reported with cause BOUND  ([('VIOLATED', 'verdict_latency', 11, 8, 'BOUND'), ('VIOLATED', 'verdict_latency', 11, 8, 'BOUND')])
+PASS C9A A-credit-pipeline: non-critical flood: verdict latency unchanged, transmission within its bound  (tx [3, 4] -> [3, 6])
+PASS C10A A-credit-pipeline: release, then a second release is refused
+PASS C1B B-locked-cache: discovery lists known kinds, each with its validity conditions
+PASS C2B B-locked-cache: a bound below the capability is rejected with a reason  (BOUND_TOO_LOW:verdict_latency)
+PASS C2B B-locked-cache: more contracts than classes: the extra one is rejected  (NO_CLASS)
+PASS C3B B-locked-cache: requests reserved before activation  (['RESERVED', 'RESERVED'])
+PASS C3B B-locked-cache: activation of a reserved contract
+PASS C3B B-locked-cache: every granted bound carries its validity conditions
+PASS C4B B-locked-cache: observed <= declared for every granted bound, conditions respected  (SD1 verdict_latency=3/3, SD1 admission_wait=0/4, SD2 verdict_latency=3/3, SD2 admission_wait=5/None)
+PASS C8B B-locked-cache: locked entry evicted (condition broken): violation reported with cause CONDITION  ([('VIOLATED', 'verdict_latency', 40, 3, 'CONDITION'), ('VIOLATED', 'verdict_latency', 40, 3, 'CONDITION')])
+PASS C5B B-locked-cache: fixed priority: an admission bound below another contract is refused  (NO_BOUND_AT_THIS_PRIORITY)
+PASS C10B B-locked-cache: release, then a second release is refused
+PASS C11 fence plan for {'kind': 'mpt', 'sdids': {1}}  ({'fence': 'local', 'sdids': {1}, 'extra': []})
+PASS C11 fence plan for {'kind': 'sdcl_move', 'old': {1}, 'new': {2}}  ({'fence': 'local', 'sdids': {1}, 'extra': []})
+PASS C11 fence plan for {'kind': 'page_shared', 'sdids': {1, 2}}  ({'fence': 'local', 'sdids': {1, 2}, 'extra': []})
+PASS C11 fence plan for {'kind': 'mode'}  ({'fence': 'global', 'sdids': None, 'extra': []})
+PASS C11 fence plan for {'kind': 'root_ppn', 'sdids': {1}}  ({'fence': 'global', 'sdids': None, 'extra': []})
+PASS C11 fence plan for {'kind': 'sdcl_move', 'old': None, 'new': {2}}  ({'fence': 'global', 'sdids': None, 'extra': []})
+PASS C11 IOMMU and hart paths add their own fences  ({'fence': 'local', 'sdids': {1, 3}, 'extra': ['IOMMU_INVAL+IOFENCE.C', 'MFENCE.PA']})
+27/28 conformance checks passed

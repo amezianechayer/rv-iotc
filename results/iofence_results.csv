@@ -1,0 +1,13 @@
+change,strategy,Safe,distinct_states,fence_set
+mpt,global,OK,18,"{s1, s2}"
+mpt,changed,OK,18,{s1}
+mpt,old_only,OK,18,{s1}
+mpt,target,OK,18,{s1}
+sdcl,global,OK,22,"{s1, s2}"
+sdcl,changed,OK,22,"{s1, s2}"
+sdcl,old_only,OK,22,{s1}
+sdcl,target,VIOLATED,21,{s2}
+share,global,OK,26,"{s1, s2}"
+share,changed,OK,26,"{s1, s2}"
+share,old_only,OK,26,"{s1, s2}"
+share,target,VIOLATED,28,{s1}
